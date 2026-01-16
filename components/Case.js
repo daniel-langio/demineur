@@ -1,49 +1,40 @@
-import { useState, useEffect, useCallback } from 'react';
-import { View, Text, Pressable} from 'react-native';
+import React from 'react';
+import { View, Text, Pressable } from 'react-native';
 import { useStore } from './store';
 
-const Case = function({x, y, value, showValue}) {
-  const [bgColor, setBgColor] = useState("green");
-  const [textColor, setTextColor] = useState("black");
-  const [valueVisibility, setValueVisibility] = useState(showValue);
-  
-  const gameOver = useStore(state => state.gameOver)
+const Case = function({ x, y, value, isRevealed, isMine }) {
+  const revealCell = useStore(state => state.revealCell);
+  const status = useStore(state => state.status);
 
-  const renderValue = useCallback(function () {
-    if (value === "x") {
-      setBgColor("red")
-      setTextColor("white")
-      gameOver()
+  const handlePress = () => {
+    if (status === 'playing') {
+      revealCell(x, y);
+    }
+  };
+
+  let bgColor = "bg-green-500";
+  let textColor = "text-black";
+
+  if (isRevealed) {
+    if (isMine) {
+      bgColor = "bg-red-600";
+      textColor = "text-white";
     } else {
-      setBgColor("magneta")
+      bgColor = "bg-gray-200";
     }
-    if (valueVisibility === false) setValueVisibility(true)
-  }, [value, valueVisibility, gameOver])
-
-  useEffect(() => {
-    if (valueVisibility === true) {
-      renderValue()
-    }
-  }, [valueVisibility, renderValue])
+  }
 
   return (
-    <Pressable onPress={renderValue}>
-      <View style={{
-        width: 50,
-        height: 50,
-        backgroundColor: bgColor,
-        borderWidth: 1,
-        borderColor: 'gray',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center'
-      }}>
-        {
-          valueVisibility ? <Text style={{color: textColor}}>{value}</Text> : ""          
-        }
+    <Pressable onPress={handlePress}>
+      <View className={`w-12 h-12 border border-gray-400 flex items-center justify-center ${bgColor}`}>
+        {isRevealed && (
+          <Text className={`${textColor} font-bold`}>
+            {isMine ? "X" : (value > 0 ? value : "")}
+          </Text>
+        )}
       </View>
-    </ Pressable>
-  )
-}
+    </Pressable>
+  );
+};
 
-export {Case};
+export { Case };
