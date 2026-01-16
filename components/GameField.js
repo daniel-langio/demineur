@@ -39,11 +39,11 @@ const GameField = ({ caseWidth, caseHeight }) => {
   }, [mineCoords])
 
   return (
-    <View style={{display: "flex", justifyContent: "center", alignItems: "center", paddingBlock: 5}}>
+    <View style={{display: "flex", justifyContent: "center", alignItems: "center", paddingVertical: 5}}>
       <View>
         <Text style={{paddingBottom: 5}}>Demineur</Text>
       </View>
-      <Text>{isGameOver}</Text>
+      <Text>{isGameOver ? "Game Over" : ""}</Text>
       <View style={{flexDirection: 'column'}}>
       {
         caseLines.map((line, lineIndex) =>
@@ -83,7 +83,7 @@ function intersect(coord, coordList) {
 
 function generateMines(mineAmount, caseWidth, caseHeight) {
   let minesCoords = []
-  for (i = 0; i < mineAmount; i++) {
+  for (let i = 0; i < mineAmount; i++) {
     const coord = randomCoord(caseWidth - 1, caseHeight - 1)
     if (!intersect(coord, minesCoords))
       minesCoords.push(coord)
