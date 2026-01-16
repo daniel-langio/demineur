@@ -1,3 +1,4 @@
+import { registerRootComponent } from 'expo';
 import { StyleSheet, Text, View } from 'react-native';
 import { GameField } from './components/GameField';
 
@@ -7,3 +8,4 @@ export default function App() {
   );
 }
 
+registerRootComponent(App);

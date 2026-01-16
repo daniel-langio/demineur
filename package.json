@@ -1,6 +1,6 @@
 {
   "license": "0BSD",
-  "main": "index.js",
+  "main": "App.js",
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
@@ -12,10 +12,7 @@
     "expo-status-bar": "~3.0.9",
     "react": "19.1.0",
     "react-native": "0.81.5",
-    "react-native-paper": "4.9.2",
-    "@expo/vector-icons": "^15.0.3",
-    "zustand": "*",
-    "@types/react": "^18.0.0"
+    "zustand": "^5.0.0"
   },
   "private": true
 }

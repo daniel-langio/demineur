@@ -15,7 +15,7 @@ const Case = function({x, y, value, showValue}) {
       setTextColor("white")
       gameOver()
     } else {
-      setBgColor("magneta")
+      setBgColor("magenta")
     }
     if (valueVisibility === false) setValueVisibility(true)
   }, [value, valueVisibility, gameOver])
