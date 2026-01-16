@@ -8,14 +8,23 @@
     "web": "expo start --web"
   },
   "dependencies": {
+    "@expo/vector-icons": "^15.0.3",
+    "@react-native-async-storage/async-storage": "^2.2.0",
+    "@types/react": "^18.0.0",
     "expo": "~54.0.31",
+    "expo-sqlite": "^16.0.10",
     "expo-status-bar": "~3.0.9",
+    "nativewind": "^4.2.1",
     "react": "19.1.0",
+    "react-dom": "19.1.0",
     "react-native": "0.81.5",
     "react-native-paper": "4.9.2",
-    "@expo/vector-icons": "^15.0.3",
-    "zustand": "*",
-    "@types/react": "^18.0.0"
+    "react-native-safe-area-context": "^5.6.2",
+    "react-native-web": "^0.21.0",
+    "zustand": "*"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
   },
   "private": true
 }
